@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { postRes } from '../models/post';
+import { IPost, postRes } from '../models/post';
 import { environment } from '../environments/environment.js';
 
 @Injectable({
@@ -9,12 +9,18 @@ import { environment } from '../environments/environment.js';
 export class PostApi {
   private httpClient = inject(HttpClient);
   createPostApi(Data: FormData) {
-    return this.httpClient.post(environment.host + 'api/posts', Data);
+    return this.httpClient.post<{ message: string; post: IPost }>(
+      environment.host + 'api/posts',
+      Data,
+    );
   }
   getAllPostsApi() {
     return this.httpClient.get<postRes>(environment.host + 'api/posts');
   }
   likePostApi(postId: string) {
     return this.httpClient.patch(environment.host + `api/posts/like/${postId}`, {});
+  }
+  deletePostApi(postId: string) {
+    return this.httpClient.delete(environment.host + `api/posts/${postId}`);
   }
 }

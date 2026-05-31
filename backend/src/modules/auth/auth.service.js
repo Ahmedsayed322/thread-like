@@ -59,7 +59,6 @@ export const refreshToken = async ({ cookies }) => {
     throw new ApiError('No refresh token provided', 400);
   }
   const token = cookies.refreshToken.value;
-  console.log(cookies.refreshToken);
   
   const { JWT_SECRET_REFRESH } = envVars;
   const decoded = JWT.verify(token, JWT_SECRET_REFRESH);
@@ -109,7 +108,7 @@ export const updateData = async (req) => {
     if (!isMatched) throw new ApiError('invalid Password', 400);
     if (isMatchedForOldPassword)
       throw new ApiError('old password is matching new password', 400);
-    user.password = await user.hashPassword(body.newPassword);
+    user.password = await USER.hashPassword(body.newPassword);
     user.loggedOut = Date.now();
     backgroundOperation(async () => {
       const keys = await redis.keys(redisKeys.getAllRevokedTokens(user._id));

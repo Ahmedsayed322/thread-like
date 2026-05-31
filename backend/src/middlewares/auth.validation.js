@@ -7,7 +7,6 @@ const Validation = (field) => {
       const { error, value } = toCheck.validate(req[key], {
         abortEarly: false,
       });
-      console.log(error);
       
       if (error) {
         error.details.forEach(({ path, message }) => {

@@ -18,7 +18,7 @@ export const createPost = async ({ user, body, file }) => {
     secureUrl = res.secure_url;
     publicId = res.public_id;
   }
-  await POST.create({
+  let post = await POST.create({
     content,
     user: user._id,
     image: file
@@ -28,6 +28,8 @@ export const createPost = async ({ user, body, file }) => {
         }
       : undefined,
   });
+  post = await post.populate('user', '_id username email profile.secureUrl');
+  return { post };
 };
 export const triggerLike = async (user, postId) => {
   const post = await POST.findById(postId);
@@ -51,15 +53,12 @@ export const getAllPosts = async ({ page = 1, limit = 10 }) => {
   limit = Number(limit);
   const skip = (page - 1) * limit;
   const posts = await POST.find({})
-    .populate('user', '-_id username email profile.secureUrl ')
-    .skip(skip)
-    .limit(limit);
+    .populate('user', '_id username email profile.secureUrl ')
+
+    .sort({ createdAt: -1 });
   const total = await POST.countDocuments();
   return {
     posts,
-    total,
-    page,
-    pages: Math.ceil(total / limit),
   };
 };
 
@@ -69,15 +68,11 @@ export const getPosts = async (user, { page = 1, limit = 10 }) => {
   const skip = (page - 1) * limit;
   const posts = await POST.find({ user: user._id })
     .sort({ createdAt: -1 })
-    .skip(skip)
-    .limit(limit)
-    .populate('user', 'username email');
+
+    .populate('user', '_id username email profile.secureUrl');
   const total = await POST.countDocuments({ user: user._id });
   return {
     posts,
-    total,
-    page,
-    pages: Math.ceil(total / limit),
   };
 };
 export const deletePost = async (user, id) => {
@@ -87,7 +82,9 @@ export const deletePost = async (user, id) => {
     throw new ApiError('Post not found', 404);
   }
 
-  // owner OR admin
+  if (post.image && post.image.publicId) {
+    await cloud.uploader.destroy(post.image.publicId);
+  }
   if (post.user.toString() !== user._id.toString()) {
     throw new ApiError("you don't have access to delete others posts", 403);
   }

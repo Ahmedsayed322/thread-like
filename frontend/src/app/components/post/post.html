@@ -15,58 +15,81 @@
           <span class="text-ink-ghost text-xs">·</span>
           <span class="text-xs text-ink-muted">{{ post().createdAt | timeago }}</span>
         </div>
-        <button type="button" matIconButton>
-          <mat-icon
-            class="text-base! text-ink-ghost! hover:text-ink-primary! transition-colors duration-150"
-          >
-            more_horiz
-          </mat-icon>
+        @if (authStore.user()?._id === post().user._id) {
+          <div class="relative">
+            <button
+              type="button"
+              mat-icon-button
+              (click)="menuOpen.set(!menuOpen())"
+              class="cursor-pointer"
+            >
+              <mat-icon
+                class="text-base! text-ink-ghost! hover:text-ink-primary! transition-colors duration-150"
+              >
+                more_horiz
+              </mat-icon>
+            </button>
+
+            @if (menuOpen()) {
+              <div
+                class="absolute right-0 top-6 z-50 min-w-15 rounded-md border border-border bg-surface shadow-lg py-1"
+              >
+          
+                <button
+                  class="w-full px-3 py-1.5 text-left text-[13px] text-ink-muted hover:text-error hover:bg-surface-raised transition-colors duration-100 cursor-pointer"
+                  (click)="menuOpen.set(false); postStore.deletePost(post()._id)"
+                >
+                  Delete
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <p class="text-sm font-medium text-ink-secondary leading-relaxed">{{ post().content }}</p>
+
+      @if (post().image?.secureUrl) {
+        <button
+          (click)="appStore.showImage(post().image?.secureUrl!)"
+          class="w-full aspect-video rounded-lg overflow-hidden bg-surface-border"
+        >
+          <img
+            #image
+            [src]="post().image?.secureUrl"
+            class="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+        </button>
+      }
+
+      <div class="border-t border-surface-border"></div>
+
+      <div class="flex items-center gap-4">
+        <button
+          type="button"
+          (click)="triggerLike()"
+          class="flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
+          [ngClass]="{
+            'text-brand-400': isLiked(),
+            'hover:text-ink-muted': isLiked(),
+            'text-ink-muted ': !isLiked(),
+            'hover:text-brand-400': !isLiked(),
+          }"
+        >
+          <mat-icon class="text-base!">favorite_border</mat-icon>
+          <span class="text-xs">{{ post().likes.length }}</span>
+        </button>
+        <button
+          type="button"
+          class="flex items-center gap-1.5 text-ink-muted cursor-pointer hover:text-brand-400 transition-colors duration-150"
+          (click)="appStore.openComment(post()._id)"
+        >
+          <mat-icon class="text-base!">chat_bubble_outline</mat-icon>
+          <span class="text-xs">{{ postComments() }}</span>
         </button>
       </div>
     </div>
-  </div>
-  <p class="text-sm font-medium text-ink-secondary leading-relaxed">{{ post().content }}</p>
-
-  @if (post().image?.secureUrl) {
-    <button
-      (click)="appStore.showImage(post().image?.secureUrl!)"
-      class="w-full aspect-video rounded-lg overflow-hidden bg-surface-border"
-    >
-      <img
-        #image
-        [src]="post().image?.secureUrl"
-        class="w-full h-full object-cover"
-        loading="lazy"
-        decoding="async"
-        alt=""
-      />
-    </button>
-  }
-
-  <div class="border-t border-surface-border"></div>
-
-  <div class="flex items-center gap-4">
-    <button
-      type="button"
-      (click)="triggerLike()"
-      class="flex items-center gap-1.5 transition-colors duration-150"
-      [ngClass]="{
-        'text-brand-400': isLiked(),
-        'hover:text-ink-muted': isLiked(),
-        'text-ink-muted ': !isLiked(),
-        'hover:text-brand-400': !isLiked(),
-      }"
-    >
-      <mat-icon class="text-base!">favorite_border</mat-icon>
-      <span class="text-xs">{{ post().likes.length }}</span>
-    </button>
-    <button
-      type="button"
-      class="flex items-center gap-1.5 text-ink-muted hover:text-brand-400 transition-colors duration-150"
-      (click)="appStore.openComment(post()._id)"
-    >
-      <mat-icon class="text-base!">chat_bubble_outline</mat-icon>
-      <span class="text-xs">{{ postComments() }}</span>
-    </button>
   </div>
 </div>

@@ -23,6 +23,8 @@ const initialState: AuthState = {
   isUploading: false,
 };
 function formatError(error: errors): string {
+  console.log(error);
+  
   if (error?.error?.message === 'Validation Error') {
     return error.error.errors?.[0]?.message;
   }
@@ -93,7 +95,9 @@ export const AUTHSTORE = signalStore(
         tap(() => {
           store._reset();
         }),
-        catchError(handleError),
+        catchError((e) => {
+          return handleError(e);
+        }),
       );
     },
     reset: () => {

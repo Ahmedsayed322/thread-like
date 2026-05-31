@@ -30,6 +30,8 @@ const initialState: postState = {
 };
 
 function formatError(error: errors): string {
+  console.log(error);
+  
   if (error?.error?.message === 'Validation Error') {
     return error.error.errors?.[0]?.message;
   }
@@ -67,7 +69,12 @@ export const POSTSTORE = signalStore(
       createPost: (data: FormData) => {
         return postApi.createPostApi(data).pipe(
           catchError(handleError),
-          map((res) => ({ ...res, message: 'post Created' })),
+          map((res) => {
+            patchState(store, (state) => ({
+              posts: [{ ...res.post }, ...state.posts],
+            }));
+            return { ...res, message: 'post Created' };
+          }),
         );
       },
       getAllPosts: rxMethod<void>(
@@ -140,6 +147,20 @@ export const POSTSTORE = signalStore(
                   selectedPostComments: state.selectedPostComments.map((c) =>
                     c._id === commentId ? { ...c, content } : c,
                   ),
+                }));
+              }),
+            ),
+          ),
+        ),
+      ),
+      deletePost: rxMethod<string>(
+        pipe(
+          switchMap((postId) =>
+            postApi.deletePostApi(postId).pipe(
+              catchError(handleError),
+              tap(() => {
+                patchState(store, (state) => ({
+                  posts: state.posts.filter((p) => p._id !== postId),
                 }));
               }),
             ),

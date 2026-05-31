@@ -3,6 +3,7 @@ interface IUserProfile {
 }
 
 interface IUser {
+  _id: string;
   profile: IUserProfile;
   username: string;
   email: string;

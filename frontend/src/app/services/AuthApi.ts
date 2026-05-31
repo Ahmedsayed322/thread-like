@@ -45,10 +45,10 @@ export class AuthApi {
   };
   logout = (all: boolean) => {
     return this.httpClient.delete<ApiRes>(
-      environment.host + `/api/auth/logout${all ? `?all=${all}` : ''}`,
+      environment.host + `api/auth/logout${all ? `?all=${all}` : ''}`,
     );
   };
   updateData = (body: newuserdata) => {
-    return this.httpClient.patch<ApiRes>(environment.host + +'api/auth/edit', body);
+    return this.httpClient.patch<ApiRes>(environment.host + `api/auth/edit`, body);
   };
 }

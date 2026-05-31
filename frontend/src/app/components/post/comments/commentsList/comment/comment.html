@@ -36,9 +36,17 @@
 
       <p class="text-ink-faint text-xs">{{ comment().createdAt | timeago }}</p>
       @if (comment().user?._id === authStore.user()?._id && !isEditing()) {
-        <div class="flex gap-1 text-xs shrink-0">
-          <button (click)="startEdit()" class="text-[10px] text-ink-ghost">Edit</button>
-          <button (click)="postStore.deleteComment(comment()._id)" class="text-[10px] text-ink-ghost">
+        <div class="flex gap-2 text-xs shrink-0">
+          <button
+            (click)="startEdit()"
+            class="text-[13px] text-ink-ghost cursor-pointer hover:text-brand-400"
+          >
+            Edit
+          </button>
+          <button
+            (click)="postStore.deleteComment(comment()._id)"
+            class="cursor-pointer text-[13px] text-ink-ghost hover:text-error"
+          >
             Delete
           </button>
         </div>

@@ -17,7 +17,7 @@ const commentRouter = Router();
 commentRouter.post(
   '/:postId',
   UserAuth,
-  Validation(createCommentValidation),
+  // Validation(createCommentValidation),
   UserAuth,
   async (req, res, next) => {
     const comment = await createComment(req);

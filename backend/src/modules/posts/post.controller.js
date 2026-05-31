@@ -20,10 +20,11 @@ postRouter.post(
   Validation(createPostValidation),
   UserAuth,
   async (req, res, next) => {
-    await createPost(req);
+ const {post} = await createPost(req);
     successResponse(res, {
       statusCode: 201,
       message: 'post created',
+      data: {post:post.toObject()}
     });
   },
 );

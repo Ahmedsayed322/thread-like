@@ -15,7 +15,6 @@ const schema = new Schema(
     content: {
       type: String,
       required: true,
-      minlength: 10,
     },
   },
   { timestamps: true },
