@@ -1,0 +1,17 @@
+<!-- Profile image with upload overlay -->
+<div class="relative w-60 h-60 md:w-96 md:h-96 group">
+  <img
+    [src]="auth.user()?.profile?.secureUrl"
+    loading="lazy"
+    alt="Profile picture"
+    class="block w-full h-full rounded-full object-contain ring-4 ring-surface-border"
+  />
+  <div
+    class="absolute inset-0 flex flex-col items-center justify-center gap-2
+           opacity-0 group-hover:opacity-100 duration-300
+           bg-surface/60 backdrop-blur-sm rounded-full cursor-pointer overflow-hidden"
+  >
+    <mat-icon class="text-6xl! text-white!">photo_camera</mat-icon>
+    <span class="text-white text-xs font-medium tracking-wide">Change photo</span>
+  </div>
+</div>

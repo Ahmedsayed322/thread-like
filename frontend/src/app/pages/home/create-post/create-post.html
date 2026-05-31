@@ -1,0 +1,54 @@
+@if (auth.isLoggedIn()) {
+  <form
+    class="p-5 bg-surface-card border border-surface-border rounded-xl"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="flex gap-3">
+      <img
+        [src]="auth.user()?.profile?.secureUrl"
+        class="h-10 w-10 rounded-full object-cover shrink-0"
+        alt="your image"
+      />
+      <div class="flex flex-col gap-2.5 flex-1 min-w-0">
+        <textarea
+          class="w-full resize-none focus:outline-none text-sm text-ink-primary placeholder:text-ink-muted leading-relaxed h-20 border border-surface-border rounded-lg p-3 bg-surface"
+          name="content"
+          formControlName="content"
+          placeholder="What's new?"
+        ></textarea>
+        @if (preview()) {
+          <img [src]="preview()" class="max-h-64 max-w-3xs" alt="" />
+        }
+        <div class="border-t border-surface-border"></div>
+        <div class="flex items-center justify-between pt-1">
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onFileSelected($event)"
+          />
+
+          <button
+            type="button"
+            mat-icon-button
+            (click)="fileInput.click()"
+            aria-label="Upload image"
+          >
+            <mat-icon class="text-ink-muted hover:text-brand-400 transition-colors duration-150">
+              image
+            </mat-icon>
+          </button>
+          <button
+            type="submit"
+            [disabled]="checkError('content', 'minlength')"
+            class="px-4 py-1.5 text-sm font-medium rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Post
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+}

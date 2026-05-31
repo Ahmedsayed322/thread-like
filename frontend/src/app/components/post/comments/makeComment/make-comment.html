@@ -1,0 +1,43 @@
+@if (authStore.user()) {
+  <form
+    (ngSubmit)="onSubmit(form)"
+    #form="ngForm"
+    class="flex items-center gap-3 border-b border-surface-border py-3 focus-within:border-primary transition-colors duration-200"
+  >
+    <div class="w-8 h-8 rounded-full bg-surface-hover grid place-items-center shrink-0 text-ink-ghost">
+      <img [src]="authStore.user()?.profile?.secureUrl" class=" rounded-full" alt="">
+    </div>
+
+    <input
+      type="text"
+      placeholder="Share your thoughts…"
+      class="flex-1 bg-transparent border-none outline-none text-sm text-ink-primary placeholder:text-ink-ghost py-1"
+      name="content"
+      ngModel
+      required
+    />
+
+    <button
+      type="submit"
+      mat-icon-button
+      [disabled]="form.invalid"
+      class="shrink-0 text-primary  translate-x-2 transition-all duration-200 group-focus-within:opacity-100 group-focus-within:translate-x-0 disabled:opacity-30"
+    >
+      <mat-icon>send</mat-icon>
+    </button>
+  </form>
+} @else {
+  <div class="flex items-center gap-3 py-2 border-b border-surface-border">
+    <mat-icon class="text-ink-ghost text-[20px] w-5 h-5 shrink-0">chat_bubble_outline</mat-icon>
+    <p class="m-0 text-sm text-ink-secondary flex items-center gap-1 flex-wrap">
+      Have something to say?
+      <button
+        class="bg-transparent border-none p-0 cursor-pointer text-sm font-semibold text-primary underline underline-offset-2 hover:opacity-75 transition-opacity duration-150"
+        [routerLink]="['auth/login']"
+        (click)="closeDialog.emit()"
+      >
+        Log in to comment
+      </button>
+    </p>
+  </div>
+}

@@ -1,0 +1,11 @@
+<div class="flex flex-col gap-4">
+  @if (post.loading()) {
+    @for (i of [1, 2, 3]; track i) {
+      <app-skeleton-loading />
+    }
+  } @else {
+    @for (post of post.posts(); track post._id) {
+      <app-post [post]="post" />
+    }
+  }
+</div>

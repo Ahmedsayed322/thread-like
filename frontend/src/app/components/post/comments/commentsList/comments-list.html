@@ -1,0 +1,3 @@
+@for (comment of postStore.selectedPostComments(); track comment._id) {
+  <app-comment [comment]="comment" />
+}

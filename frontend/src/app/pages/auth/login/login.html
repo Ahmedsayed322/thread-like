@@ -1,0 +1,96 @@
+<form
+  class="p-4 lg:shadow-none lg:p-0 w-full flex flex-col gap-6"
+  [formGroup]="signinForm"
+  (ngSubmit)="onLogin()"
+>
+  <!-- Logo & Welcome -->
+  <div class="flex flex-col items-center gap-2.5">
+    <div class="flex flex-col gap-1 text-center">
+      <h2 class="text-lg font-semibold text-ink-primary tracking-tight">Welcome back</h2>
+      <p class="text-[13px] text-ink-muted">Sign in to continue to your workspace</p>
+    </div>
+  </div>
+
+  <!-- Fields -->
+  <div class="flex flex-col gap-4">
+    <!-- Email -->
+    <div class="flex flex-col gap-1.5">
+      <label for="email" class="text-[12px] font-medium text-ink-subtle tracking-wide">
+        Email address
+      </label>
+      <app-input-wrapper [error]="error()" [ngClass]="{ 'error-shake': error() }">
+        <mat-icon
+          class="text-brand-400! text-xl! transition-all duration-150"
+          [ngClass]="{ 'text-error!': checkError('email', 'email') }"
+        >
+          mail
+        </mat-icon>
+        <input
+          id="email"
+          autocomplete="email"
+          type="text"
+          placeholder="you@example.com"
+          class="text-sm focus:outline-none flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+          formControlName="email"
+        />
+      </app-input-wrapper>
+    </div>
+
+    <!-- Password -->
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between">
+        <label for="password" class="text-[12px] font-medium text-ink-subtle tracking-wide">
+          Password
+        </label>
+      </div>
+      <app-input-wrapper [error]="error()" [ngClass]="{ 'error-shake': error() }">
+        <mat-icon
+          class="text-brand-400! text-xl! transition-all duration-150"
+          [ngClass]="{ 'text-error!': checkError('password', 'minlength') }"
+        >
+          lock
+        </mat-icon>
+        <input
+          [type]="app.auth.showPassword() ? 'text' : 'password'"
+          placeholder="••••••••••"
+          autocomplete="current-password"
+          class="text-sm focus:outline-0 flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+          formControlName="password"
+        />
+        <button type="button" class="mr-2" (click)="app.togglePasswordVisibility()">
+          <mat-icon
+            class="text-2xl! text-ink-muted! hover:text-ink-primary! cursor-pointer transition-colors duration-150"
+          >
+            {{ app.auth.showPassword() ? 'visibility' : 'visibility_off' }}
+          </mat-icon>
+        </button>
+      </app-input-wrapper>
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    [disabled]="isLoading()"
+    class="flex justify-center items-center cursor-pointer gap-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium px-6 py-2.5 rounded-xl transition-all duration-150 active:scale-[0.97]"
+  >
+    @if (isLoading()) {
+      <div class="flex! items-center! justify-center!">
+        <mat-icon class="text-white! text-base! animate-spin">sync</mat-icon>
+        <p>loading...</p>
+      </div>
+    } @else {
+      <div>Login</div>
+    }
+  </button>
+
+  <!-- Signup link -->
+  <p class="text-[13px] text-ink-muted text-center">
+    Don't have an account?
+    <a
+      [routerLink]="['..', 'signup']"
+      class="text-brand-400 hover:text-brand-300 transition-colors duration-150 font-medium ml-1"
+    >
+      Create one
+    </a>
+  </p>
+</form>

@@ -1,0 +1,11 @@
+<div
+  class="flex gap-2 items-center h-11 border border-surface-border rounded-xl px-3 bg-surface-card focus-within:bg-surface transition-all duration-200"
+  [ngClass]="{
+    'border-error-border!': error(),
+  }"
+>
+  <div class="flex items-center text-ink-ghost">
+    <ng-content select="mat-icon"></ng-content>
+  </div>
+  <ng-content></ng-content>
+</div>

@@ -1,0 +1,18 @@
+<div class="flex flex-col py-4 gap-4 px-2">
+  @for (item of navItems; track $index) {
+    <app-side-bar-icon [type]="item.type" [info]="item.title" [route]="item.route" />
+  }
+</div>
+@if (auth.user()) {
+  <div class="flex flex-col gap-4 items-center">
+    <img
+      [src]="auth.user()?.profile?.secureUrl"
+      alt="user profile picture"
+      class="object-cover w-12 h-12 rounded-full"
+    />
+    <app-side-bar-icon type="settings" info="Settings" [route]="['settings']" />
+    <app-side-bar-icon type="logout" info="Logout" (click)="auth.logout(true).subscribe()" />
+  </div>
+} @else {
+  <app-side-bar-icon type="login" info="login" [route]="['auth']" />
+}

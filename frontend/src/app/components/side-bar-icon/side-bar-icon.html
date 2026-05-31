@@ -1,0 +1,19 @@
+<div class="relative group">
+  <button
+    matIconButton
+    [ngClass]="{
+      'text-brand-500!': isActiveRoute(),
+      'text-ink-muted!': !isActiveRoute(),
+    }"
+    [routerLink]="route()"
+  >
+    <mat-icon>{{ type() }}</mat-icon>
+  </button>
+  @if (info()) {
+    <div
+      class="opacity-0 group-hover:opacity-100 rounded-full absolute top-1/4 -right-19 px-4 text-xs text-ink-muted bg-surface-card py-1 duration-300"
+    >
+      {{ info() }}
+    </div>
+  }
+</div>

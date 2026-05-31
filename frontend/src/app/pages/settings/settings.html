@@ -1,0 +1,29 @@
+<!-- Settings page layout -->
+<div class="grid grid-cols-12 gap-8 md:gap-12 py-8">
+
+  <!-- Avatar col -->
+  <div class="col-span-12 md:col-span-5 flex flex-col items-center gap-4">
+    <button
+      class="rounded-full focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 focus:ring-offset-surface"
+      (click)="app.openUploadPhoto()"
+    >
+      <app-profile-image />
+    </button>
+    <div class="text-center">
+      <p class="text-sm font-medium text-ink-primary">{{ auth.user()?.username }}</p>
+      <p class="text-[12px] text-ink-muted">Click the photo to change it</p>
+    </div>
+  </div>
+
+  <!-- Divider (vertical on md+) -->
+  <div class="hidden md:flex col-span-1 justify-center">
+    <div class="w-px h-full bg-surface-border"></div>
+  </div>
+  <div class="col-span-12 md:hidden h-px bg-surface-border"></div>
+
+  <!-- Form col -->
+  <div class="col-span-12 md:col-span-6">
+    <app-update-data-form />
+  </div>
+
+</div>

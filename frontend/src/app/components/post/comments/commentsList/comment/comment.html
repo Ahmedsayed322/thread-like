@@ -1,0 +1,48 @@
+<div
+  class="flex flex-col gap-4 shadow-sm bg-surface-card p-3 rounded-xl border border-transparent hover:border-surface-border transition-colors"
+>
+  <div class="flex items-center gap-4">
+    <img
+      [src]="comment().user?.profile?.secureUrl"
+      [alt]="comment().user?.username"
+      class="w-9 h-9 rounded-full object-cover shrink-0"
+    />
+    <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+      <p class="text-ink-primary font-bold leading-none">
+        {{ comment().user?.username }}
+      </p>
+
+      @if (!isEditing()) {
+        <p class="text-ink-secondary text-sm leading-snug wrap-break-word">
+          {{ content() }}
+        </p>
+      } @else {
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            [(ngModel)]="content"
+            (keydown.enter)="submitEdit()"
+            (keydown.escape)="cancelEdit()"
+            class="flex-1 overflow-y-auto"
+          />
+          <button (click)="submitEdit()">
+            <mat-icon class="text-lg!">send</mat-icon>
+          </button>
+          <button (click)="cancelEdit()">
+            <mat-icon class="text-lg!">close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <p class="text-ink-faint text-xs">{{ comment().createdAt | timeago }}</p>
+      @if (comment().user?._id === authStore.user()?._id && !isEditing()) {
+        <div class="flex gap-1 text-xs shrink-0">
+          <button (click)="startEdit()" class="text-[10px] text-ink-ghost">Edit</button>
+          <button (click)="postStore.deleteComment(comment()._id)" class="text-[10px] text-ink-ghost">
+            Delete
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

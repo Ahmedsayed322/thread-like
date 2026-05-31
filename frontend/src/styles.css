@@ -1,0 +1,242 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+@import 'material-icons/iconfont/material-icons.css';
+@variant dark (&:where(.dark, .dark *));
+@layer components {
+  .hot-toast-bar-base {
+    background: var(--color-surface-card) !important;
+    border: 0.5px solid var(--color-surface-border) !important;
+    border-radius: 12px !important;
+    color: var(--color-ink-primary) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 14px !important;
+    padding: 12px 16px !important;
+    box-shadow: none !important;
+  }
+
+  /* success */
+  .hot-toast-bar-base[data-type='success'] {
+    border-left: 3px solid #4ade80 !important;
+  }
+
+  /* error */
+  .hot-toast-bar-base[data-type='error'] {
+    border-left: 3px solid var(--color-error) !important;
+  }
+
+  /* warning */
+  .hot-toast-bar-base[data-type='warning'] {
+    border-left: 3px solid #facc15 !important;
+  }
+
+  /* info */
+  .hot-toast-bar-base[data-type='info'] {
+    border-left: 3px solid var(--color-brand-400) !important;
+  }
+  .error-shake {
+    border-color: var(--color-error-border) !important;
+    animation: shake 0.3s ease-in-out;
+  }
+}
+@theme {
+  /* ── Brand (purple) ── */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a855f7;
+  --color-brand-500: #9333ea;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+
+  --color-icon-brand: var(--color-brand-600);
+  /* ── Surface ── */
+  --color-surface: #0f0f1f;
+  --color-surface-dark: #0d0d1a;
+  --color-surface-card: #141428;
+  --color-surface-border: #1e1b4b;
+  --color-surface-hover: #2a2a4a;
+  --color-surface-line: #1e293b;
+
+  /* ── Ink (text) ── */
+  --color-ink-primary: #f1f5f9;
+  --color-ink-secondary: #e2e8f0;
+  --color-ink-muted: #94a3b8;
+  --color-ink-subtle: #64748b;
+  --color-ink-ghost: #475569;
+  --color-ink-dim: #374151;
+  --color-ink-faint: #2d3748;
+
+  /* ── Typography ── */
+  --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Shadows ── */
+  --shadow-focus: 0 0 0 3px rgba(124, 58, 237, 0.35);
+  --shadow-focus-sm: 0 0 0 2px rgba(124, 58, 237, 0.3);
+  --color-error: #fc8181; /* أفتح شوية من #f87171 */
+  --color-error-muted: #fca5a5;
+  --color-error-bg: #1f1315;
+  --color-error-border: #7f1d1d;
+  /* ── Animations ── */
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-fade-in-slow: fade-in 0.5s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.35s ease-out both;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    20%,
+    60% {
+      transform: translateX(-4px);
+    }
+    40%,
+    80% {
+      transform: translateX(4px);
+    }
+  }
+}
+body {
+  font-family: var(--font-family-sans) !important;
+  background-color: var(--color-surface-dark) !important;
+  color: var(--color-ink-primary) !important;
+}
+
+/* ════════════════════════════════════════
+   Light mode overrides
+   Switch by adding class="light" on <html>
+   ════════════════════════════════════════ */
+.light {
+  --color-brand-50: #4c1d95;
+  --color-brand-100: #5b21b6;
+  --color-brand-200: #6d28d9;
+  --color-brand-300: #7c3aed;
+  --color-brand-400: #9333ea;
+  --color-brand-500: #a855f7;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #ddd6fe;
+  --color-brand-900: #f5f3ff;
+  --color-icon-brand: #7c3aed;
+
+  --color-surface-dark: #ffffff;
+  --color-surface: #f4f4f8;
+  --color-surface-card: #ffffff;
+  --color-surface-border: #e4e4e7;
+  --color-surface-hover: #f4f4f8;
+  --color-surface-line: #f1f1f4;
+
+  --color-ink-primary: #09090b;
+  --color-ink-secondary: #3f3f46;
+  --color-ink-muted: #71717a;
+  --color-ink-subtle: #64748b;
+  --color-ink-ghost: #94a3b8;
+  --color-ink-dim: #cbd5e1;
+  --color-ink-faint: #e2e8f0;
+  --color-error: #dc2626;
+  --color-error-muted: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #f87171;
+}
+html {
+  overflow: hidden;
+}
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-600);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-600);
+}
+
+.mat-mdc-dialog-surface {
+  background-color: var(--color-surface-dark) !important;
+  border-radius: 16px !important;
+  padding: 0 !important;
+}
+
+
+hot-toast-container {
+  .hot-toast-bar-base-container {
+    animation: slideInRight 0.3s ease forwards;
+
+    &.hot-toast-exit {
+      animation: slideOutRight 0.3s ease forwards;
+    }
+  }
+}
+.cdk-global-scrollblock {
+  overflow-y: auto !important;
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+.image-dialog .mat-mdc-dialog-surface {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+}

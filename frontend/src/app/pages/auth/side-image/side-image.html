@@ -1,0 +1,40 @@
+<div class=" h-full flex flex-col items-center justify-center relative gap-0 p-10  overflow-hidden">
+
+  <!-- subtle bg glow -->
+  <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand-600/5 pointer-events-none"></div>
+  <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-brand-400/3 pointer-events-none"></div>
+
+  <!-- logo -->
+  <div class="w-13 h-13 bg-surface-border rounded-2xl flex items-center justify-center mb-7 border border-surface-hover">
+    <mat-icon class="text-brand-400! text-xl!">forum</mat-icon>
+  </div>
+
+  <p class="text-[10px] text-ink-subtle uppercase tracking-[0.15em] mb-2.5">your space to share</p>
+
+  <h1 class="text-[2rem] font-semibold text-ink-primary mb-2.5 tracking-[-0.04em]">
+    Thread<span class="text-brand-400 text-xl!">.</span>
+  </h1>
+
+  <p class="text-[13px] text-ink-ghost text-center max-w-60 leading-relaxed mb-8">
+    A community where ideas flow — write, share, and connect with people who care.
+  </p>
+
+  <div class="w-8 h-px bg-surface-line mb-8"></div>
+
+  <!-- features -->
+  <div class="flex flex-col gap-3.5 w-full max-w-65">
+    @for (feat of features; track feat.title) {
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-surface-border rounded-[10px] flex items-center justify-center shrink-0 border border-surface-hover">
+          <mat-icon class="text-brand-400! text-xl! text-center!">{{ feat.icon }}</mat-icon>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="text-[13px] text-ink-secondary font-medium leading-tight">{{ feat.title }}</span>
+          <span class="text-[11px] text-ink-ghost leading-tight">{{ feat.sub }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <p class="text-[11px] text-ink-faint mt-10">© 2025 Thread. All rights reserved.</p>
+</div>

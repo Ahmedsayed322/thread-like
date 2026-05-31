@@ -1,0 +1,15 @@
+<div class="grid h-screen grid-cols-1 md:grid-cols-5">
+  <!-- Side panel -->
+  <div
+    class="hidden  md:col-span-3  bg-surface dark:bg-surface-dark md:block"
+  >
+    <app-side-image />
+  </div>
+
+  <!-- Form side -->
+  <div
+    class="col-span-full md:col-span-2 flex flex-col items-center justify-center  bg-surface-dark dark:bg-surface p-8"
+  >
+    <router-outlet />
+  </div>
+</div>

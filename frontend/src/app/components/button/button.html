@@ -1,0 +1,8 @@
+<button
+  [type]="type()"
+  class="w-full bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-xl text-sm font-medium transition-all duration-150 active:scale-[0.97] animate-fade-in"
+  [ngClass]="{ 'bg-ink-ghost hover:bg-ink-ghost active:scale-none ': isDisable() }"
+  [disabled]="isDisable()"
+>
+  <ng-content></ng-content>
+</button>

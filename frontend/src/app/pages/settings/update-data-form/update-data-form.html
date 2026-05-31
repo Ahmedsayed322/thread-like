@@ -1,0 +1,116 @@
+<form [formGroup]="form" class="flex flex-col gap-4" (ngSubmit)="onSubmit()">
+  <!-- Username -->
+  <div class="flex flex-col gap-1.5">
+    <label for="username" class="text-[12px] font-medium text-ink-subtle tracking-wide"
+      >Username</label
+    >
+    <app-input-wrapper>
+      <mat-icon
+        class="text-brand-400! text-xl! transition-all duration-150"
+        [ngClass]="{ 'text-error!': checkError('username', 'minlength') }"
+        >account_circle</mat-icon
+      >
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="example"
+        class="text-sm focus:outline-none flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+      />
+    </app-input-wrapper>
+    @if (checkError('username', 'minlength')) {
+      <p class="text-error text-[11px] flex items-center gap-1">
+        <mat-icon class="text-[13px]!">error_outline</mat-icon>
+        Username must be at least 3 characters
+      </p>
+    }
+  </div>
+
+  <!-- Old Password -->
+  <div class="flex flex-col gap-1.5">
+    <label for="old-password" class="text-[12px] font-medium text-ink-subtle tracking-wide"
+      >Old password</label
+    >
+    <app-input-wrapper>
+      <mat-icon
+        class="text-brand-400! text-xl! transition-all duration-150"
+        [ngClass]="{ 'text-error!': checkError('password', 'minlength') }"
+        >lock</mat-icon
+      >
+      <input
+        id="old-password"
+        name="old-password"
+        formControlName="password"
+        type="password"
+        placeholder="••••••••••"
+        class="text-sm focus:outline-0 flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+      />
+    </app-input-wrapper>
+    @if (checkError('password', 'minlength')) {
+      <p class="text-error text-[11px] flex items-center gap-1">
+        <mat-icon class="text-[13px]!">error_outline</mat-icon>
+        Password must be at least 6 characters
+      </p>
+    }
+  </div>
+
+  <!-- New Password -->
+  <div class="flex flex-col gap-1.5">
+    <label for="new-password" class="text-[12px] font-medium text-ink-subtle tracking-wide"
+      >New password</label
+    >
+    <app-input-wrapper>
+      <mat-icon
+        class="text-brand-400! text-xl! transition-all duration-150"
+        [ngClass]="{ 'text-error!': checkError('newPassword', 'minlength') }"
+        >lock_open</mat-icon
+      >
+      <input
+        id="new-password"
+        name="new-password"
+        formControlName="newPassword"
+        type="password"
+        placeholder="••••••••••"
+        class="text-sm focus:outline-none flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+      />
+    </app-input-wrapper>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="flex flex-col gap-1.5">
+    <label for="cPassword" class="text-[12px] font-medium text-ink-subtle tracking-wide"
+      >Confirm password</label
+    >
+    <app-input-wrapper>
+      <mat-icon
+        class="text-brand-400! text-xl! transition-all duration-150"
+        [ngClass]="{ 'text-error!': form.hasError('noMatch') }"
+        >lock_reset</mat-icon
+      >
+      <input
+        formControlName="cPassword"
+        type="password"
+        placeholder="••••••••••"
+        class="text-sm focus:outline-none flex-1 placeholder:text-ink-dim px-3 py-2 bg-transparent text-ink-primary"
+      />
+    </app-input-wrapper>
+    @if (form.hasError('noMatch')) {
+      <p class="text-error text-[11px] flex items-center gap-1">
+        <mat-icon class="text-[13px]!">error_outline</mat-icon>
+        Passwords don't match
+      </p>
+    }
+  </div>
+
+  <button
+    type="submit"
+    [disabled]="isLoading()"
+    class="ml-auto cursor-pointer flex items-center gap-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium px-6 py-2.5 rounded-xl transition-all duration-150 active:scale-[0.97]"
+  >
+    @if (isLoading()) {
+      <mat-icon class="text-white! text-base! animate-spin">sync</mat-icon>loading...
+    } @else {
+      Save Changes
+    }
+  </button>
+</form>

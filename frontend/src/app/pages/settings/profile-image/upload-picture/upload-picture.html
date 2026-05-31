@@ -1,0 +1,67 @@
+<div class="flex flex-col items-center gap-3">
+  <div
+    class="overflow-hidden bg-surface border-2 border-dashed border-surface-border hover:border-brand-600 hover:bg-surface-card p-13 md:p-20 lg:p-25 xl:p-30 rounded-2xl flex flex-col items-center justify-center gap-3 transition-all duration-200"
+    [class.border-brand-500]="isDragging"
+    [class.bg-surface-card]="isDragging"
+    [class.border-none]="preview"
+    (dragover)="onDragOver($event)"
+    (dragleave)="isDragging = false"
+    (drop)="onDrop($event)"
+  >
+    @if (!preview) {
+      <button class="flex flex-col items-center gap-4 cursor-pointer" (click)="fileInput.click()">
+        <button
+          class="w-11 h-11 bg-surface-border rounded-xl flex items-center justify-center cursor-pointer"
+        >
+          <mat-icon class="text-brand-400! text-2xl!">upload</mat-icon>
+        </button>
+        <div class="text-center">
+          <p class="text-sm font-medium text-ink-secondary">Drop your image here</p>
+          <p class="text-xs text-ink-subtle mt-1">
+            or <span class="text-brand-400">browse to upload</span>
+          </p>
+        </div>
+        <div class="flex gap-2 mt-1">
+          @for (type of ['PNG', 'JPG', 'WEBP', 'max 5MB']; track type) {
+            <span
+              class="text-xs font-medium px-4 py-2 flex flex-col justify-center rounded-full bg-surface-border text-ink-muted border border-surface-hover"
+            >
+              {{ type }}
+            </span>
+          }
+        </div>
+      </button>
+    } @else {
+      <div class="relative group w-60 h-60">
+        <img [src]="preview" class=" object-cover w-full h-full rounded-full" alt="" />
+        <div
+          class="absolute w-full h-full inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center"
+        >
+          <button
+            type="button"
+            (click)="removeImage($event)"
+            class="bg-error text-white text-xs font-medium px-4 py-2 rounded-lg cursor-pointer"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="uploadImage()"
+        [disabled]=" isUploading()"
+        class="cursor-pointer flex items-center gap-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium px-6 py-2.5 rounded-xl transition-all duration-150 active:scale-[0.97]"
+      >
+        @if (isUploading()) {
+          <mat-icon class="text-white! text-base! animate-spin">refresh</mat-icon>
+          Uploading...
+        } @else {
+          <mat-icon class="text-white! text-base!">cloud_upload</mat-icon>
+          Upload
+        }
+      </button>
+    }
+  </div>
+</div>
+
+<input #fileInput type="file" accept="image/*" class="hidden" (change)="onFileChange($event)" />
